@@ -1,0 +1,37 @@
+name: 'Pemindai Keamanan Statis'
+description: 'Memindai potensi celah keamanan proyek web (Laravel, Vue, dll.) dengan deteksi teknologi otomatis dan laporan Markdown Bahasa Indonesia.'
+
+inputs:
+  target:
+    description: 'Folder proyek yang akan dipindai'
+    required: false
+    default: '.'
+  node-version:
+    description: 'Versi Node.js yang digunakan untuk menjalankan scanner'
+    required: false
+    default: '20'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Siapkan Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Jalankan pemindaian keamanan
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        TARGET_DIR: ${{ inputs.target }}
+      run: |
+        set +e
+        LAPORAN="$RUNNER_TEMP/laporan-keamanan.md"
+        node "$ACTION_PATH/scanner/index.js" "$TARGET_DIR" --output "$LAPORAN"
+        KODE_KELUAR=$?
+
+        if [ -f "$LAPORAN" ] && [ -n "$GITHUB_STEP_SUMMARY" ]; then
+          cat "$LAPORAN" >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        exit $KODE_KELUAR

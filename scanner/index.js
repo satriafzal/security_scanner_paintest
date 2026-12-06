@@ -130,10 +130,12 @@ function buatLaporanMarkdown({
   const jumlahTinggi = temuan.filter((t) => t.tingkat === 'TINGGI').length;
   const jumlahSedang = temuan.filter((t) => t.tingkat === 'SEDANG').length;
   const jumlahRendah = temuan.filter((t) => t.tingkat === 'RENDAH').length;
-  const status =
-    jumlahTinggi > 0
-      ? 'GAGAL (ditemukan kerentanan tingkat TINGGI)'
-      : 'LULUS';
+  let status = 'SUKSES';
+  if (jumlahTinggi > 0) {
+    status = 'BAHAYA (ditemukan kerentanan tingkat TINGGI)';
+  } else if (temuan.length > 0) {
+    status = 'PERINGATAN (ditemukan potensi kerentanan)';
+  }
 
   const barisLaporan = [
     '# Laporan Pemindaian Keamanan',
