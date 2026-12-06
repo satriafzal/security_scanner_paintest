@@ -1,0 +1,7 @@
+{
+  "name": "contoh-monorepo-frontend",
+  "private": true,
+  "dependencies": {
+    "vue": "^3.4.0"
+  }
+}

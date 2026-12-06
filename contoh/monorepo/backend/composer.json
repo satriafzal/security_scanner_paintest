@@ -1,0 +1,6 @@
+{
+  "name": "contoh/monorepo-backend",
+  "require": {
+    "laravel/framework": "^11.0"
+  }
+}

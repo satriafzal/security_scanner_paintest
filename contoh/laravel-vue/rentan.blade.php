@@ -1,0 +1,3 @@
+<div>
+    {!! $pengguna->bio !!}
+</div>

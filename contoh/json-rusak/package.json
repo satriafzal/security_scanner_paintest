@@ -1,0 +1,4 @@
+{
+  "name": "contoh-json-rusak",
+  "dependencies": {
+    "vue": "^3.4.0",
