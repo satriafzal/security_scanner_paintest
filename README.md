@@ -15,6 +15,22 @@ npm run scan -- ../nama-project-kamu
 npm run scan -- ../nama-project-kamu --output laporan-keamanan.md
 ```
 
+### Pasang Perintah Global `security-scan` (Bisa Dipakai dari Folder Mana Saja)
+
+Jalankan sekali dari folder repo ini:
+
+```bash
+npm link
+```
+
+Setelah itu, kamu bisa menjalankan `security-scan` dari CMD/terminal di folder project mana pun tanpa menambahkan file ke repo project tersebut:
+
+```bash
+security-scan
+security-scan D:\path\ke\project-lain
+security-scan D:\path\ke\project-lain --output laporan.md
+```
+
 ---
 
 ## Pemasangan di GitHub Actions
