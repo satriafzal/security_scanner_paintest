@@ -69,24 +69,27 @@ Modul `deteksiTech(root)` pada `scanner/detect.js` selalu menyertakan kategori `
 
 ## Penggunaan CLI
 
-### Eksekusi Lokal
+### Eksekusi Langsung via `npx` (Tanpa Instalasi)
+
+Jalankan langsung pada direktori proyek target tanpa perlu melakukan *clone* atau instalasi permanen:
 
 ```bash
 # Memindai direktori kerja saat ini
-npm run scan
+npx github:satriafzal/security_scanner_paintest
 
-# Memindai direktori target tertentu
-npm run scan -- <path-direktori>
-
-# Menyimpan output laporan ke berkas Markdown
-npm run scan -- <path-direktori> --output laporan-keamanan.md
+# Memindai direktori tertentu dan menyimpan laporan Markdown
+npx github:satriafzal/security_scanner_paintest ./path-proyek --output laporan-keamanan.md
 ```
 
 ### Instalasi CLI Global
 
-Daftarkan binary `security-scan` secara global menggunakan `npm link` agar dapat dijalankan dari direktori mana pun tanpa menambahkan berkas ke repositori target:
+Pasang binary `security-scan` secara global agar dapat dieksekusi dari direktori mana pun tanpa memodifikasi repositori target:
 
 ```bash
+# Instalasi langsung dari GitHub
+npm install -g github:satriafzal/security_scanner_paintest
+
+# Atau tautkan dari repositori lokal (untuk pengembangan)
 npm link
 ```
 
@@ -102,6 +105,21 @@ Contoh:
 security-scan
 security-scan D:\projects\aplikasi-web
 security-scan D:\projects\aplikasi-web --output laporan-keamanan.md
+```
+
+### Eksekusi dari Repositori Lokal
+
+Jika dijalankan dari dalam direktori repositori scanner ini:
+
+```bash
+# Memindai direktori kerja saat ini
+npm run scan
+
+# Memindai direktori target tertentu
+npm run scan -- <path-direktori>
+
+# Menyimpan output laporan ke berkas Markdown
+npm run scan -- <path-direktori> --output laporan-keamanan.md
 ```
 
 ---
